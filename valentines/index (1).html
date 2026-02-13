@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 50%, #f67280 100%);
+            min-height: 100vh;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 20px;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .heart {
+            color: #ff1744;
+            font-size: 100px;
+            animation: pulse 1.5s infinite;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: white;
+            font-size: 4em;
+            text-align: center;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+
+        .subtitle {
+            color: white;
+            font-size: 1.5em;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        button {
+            background: white;
+            color: #ff1744;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+            background: #ff1744;
+            color: white;
+        }
+
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #ff1744;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1em;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: none;
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            background: #ff1744;
+            color: white;
+        }
+
+        .back-button.show {
+            display: block;
+        }
+
+        .countdown-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 600px;
+            margin: 20px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            flex: 1;
+            min-width: 80px;
+            margin: 10px;
+        }
+
+        .countdown-number {
+            font-size: 3em;
+            color: #ff1744;
+            font-weight: bold;
+        }
+
+        .countdown-label {
+            font-size: 1em;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        .date-info {
+            color: #666;
+            font-size: 1.5em;
+            margin: 20px 0;
+        }
+
+        .info-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 700px;
+            margin: 20px;
+            text-align: center;
+        }
+
+        .info-card h2 {
+            color: #ff1744;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .info-card p {
+            color: #555;
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin: 15px 0;
+        }
+
+        .menu-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 900px;
+            max-height: 80vh;
+            overflow-y: auto;
+            margin: 20px;
+        }
+
+        .menu-container h2 {
+            color: #ff1744;
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .menu-section {
+            margin-bottom: 30px;
+        }
+
+        .menu-section h3 {
+            color: #c06c84;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ff6b9d;
+            padding-bottom: 10px;
+        }
+
+        .menu-item {
+            color: #555;
+            font-size: 1.1em;
+            padding: 8px 0;
+            padding-left: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: none;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .success-message {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .success-message h2 {
+            color: #ff1744;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .success-message p {
+            color: #555;
+            font-size: 1.3em;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+            .subtitle {
+                font-size: 1.2em;
+            }
+            button {
+                padding: 15px 30px;
+                font-size: 1.1em;
+            }
+            .countdown-number {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <button class="back-button" id="backButton" onclick="goBack()">← Back</button>
+
+    <!-- Page 1: Welcome -->
+    <div class="page active" id="page1">
+        <div class="heart">💕</div>
+        <h1>Happy Valentine's Day!</h1>
+        <p class="subtitle">I have something special planned for you...</p>
+        <button onclick="goToPage(2)">Continue</button>
+    </div>
+
+    <!-- Page 2: Date & Countdown -->
+    <div class="page" id="page2">
+        <div class="countdown-container">
+            <h2 style="color: #ff1744; font-size: 2.5em; margin-bottom: 20px;">Our Special Date</h2>
+            <p class="date-info">📅 February 14, 2026</p>
+            
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">0</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">0</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">0</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">0</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+            
+            <button onclick="goToPage(3)">What's the plan? 💭</button>
+        </div>
+    </div>
+
+    <!-- Page 3: Date Details -->
+    <div class="page" id="page3">
+        <div class="info-card">
+            <h2>The Perfect Date ✨</h2>
+            <p><strong>📍 Where:</strong> Dear Charlie</p>
+            <p style="color: #888; font-size: 1.1em; margin-top: 10px;">
+                Concha Pastor Street, Paloocan West 4200, Batangas City<br>
+                Near SM Batangas
+            </p>
+            <p style="margin-top: 20px;"><strong>⏰ When:</strong> Valentine's Day - February 14, 2026</p>
+            <p><strong>💝 What:</strong> A romantic dinner date with delicious food, great ambiance, and quality time together</p>
+            <p style="margin-top: 30px; font-style: italic; color: #ff1744;">
+                Get ready for a memorable evening at Dear Charlie filled with good food, laughter, and special moments! 🌹
+            </p>
+            <button onclick="goToPage(4)">Show me the menu! 🍽️</button>
+        </div>
+    </div>
+
+    <!-- Page 4: Menu -->
+    <div class="page" id="page4">
+        <div class="menu-container">
+            <h2>🍴 Our Restaurant Menu</h2>
+            
+            <div class="menu-section">
+                <h3>🍝 Pasta Bowls</h3>
+                <div class="menu-item">• Tuna Pesto</div>
+                <div class="menu-item">• Gourmet Tuyo</div>
+                <div class="menu-item">• Cheesy Baked Macaroni</div>
+                <div class="menu-item">• Truffle Mushroom</div>
+                <div class="menu-item">• Shrimp Tetrazzini</div>
+            </div>
+
+            <div class="menu-section">
+                <h3>🍚 Rice Meals</h3>
+                <div class="menu-item">• Cheesy Burger Steak</div>
+                <div class="menu-item">• Sweet Bacon Rice Bowl</div>
+                <div class="menu-item">• Rosemary Chicken Fillet</div>
+                <div class="menu-item">• Wagyu Salpicao</div>
+                <div class="menu-item">• Chicken Florentine</div>
+                <div class="menu-item">• Cajun Shrimp</div>
+                <div class="menu-item">• Chicken Poppers</div>
+            </div>
+
+            <div class="menu-section">
+                <h3>🥪 Breads / Sandwiches</h3>
+                <div class="menu-item">• Spiced Maple Chicken</div>
+                <div class="menu-item">• Tuna and Cheese</div>
+                <div class="menu-item">• Bacon and Cheesy Egg</div>
+            </div>
+
+            <div class="menu-section">
+                <h3>🍟 Appetizers & Sides</h3>
+                <div class="menu-item">• Fries</div>
+                <div class="menu-item">• Chicken Poppers</div>
+            </div>
+
+            <div class="menu-section">
+                <h3>☕ Coffee & Espresso-Based Drinks</h3>
+                <div class="menu-item"><strong>Black/No-Sugar Coffee:</strong></div>
+                <div class="menu-item">• Hot Long Black</div>
+                <div class="menu-item">• Hot/Iced Cappuccino</div>
+                <div class="menu-item">• Hot/Iced Latte</div>
+                <div class="menu-item">• Hot/Iced Flat White</div>
+                <div class="menu-item"><strong>Flavored Coffee:</strong></div>
+                <div class="menu-item">• Hot Latte Haze</div>
+                <div class="menu-item">• Hot/Iced Mocha</div>
+                <div class="menu-item">• Hot/Iced Vanilla Latte</div>
+                <div class="menu-item">• Iced Hazelnut Latte</div>
+                <div class="menu-item">• SeaSalt Foam Latte</div>
+                <div class="menu-item">• Biscoff Latte</div>
+                <div class="menu-item">• Vanilla Malt with SeaSalt Cold Brew</div>
+            </div>
+
+            <div class="menu-section">
+                <h3>🍹 Non-Coffee Beverages</h3>
+                <div class="menu-item">• Hot/Iced Matcha</div>
+                <div class="menu-item">• Hot Chocolate</div>
+            </div>
+
+            <div class="menu-section">
+                <h3>🍶 Milk Tea</h3>
+                <div class="menu-item">• Taro Milk Tea</div>
+                <div class="menu-item">• Hazelnut Milk Tea</div>
+                <div class="menu-item">• Okinawa Milk Tea</div>
+                <div class="menu-item">• Vanilla Milk Tea</div>
+            </div>
+
+            <div class="menu-section">
+                <h3>🍧 Blended Drinks</h3>
+                <div class="menu-item">• Choco Cookie Crumble</div>
+                <div class="menu-item">• Ice Blended Matcha</div>
+                <div class="menu-item">• Ube Craze</div>
+                <div class="menu-item">• Strawberry Gelato</div>
+                <div class="menu-item">• Mango Graham Freeze</div>
+            </div>
+
+            <div class="menu-section">
+                <h3>🍹 Fruit Tea</h3>
+                <div class="menu-item">• Lychee Fruit Tea</div>
+                <div class="menu-item">• Lemon Fruit Tea</div>
+                <div class="menu-item">• Strawberry Fruit Tea</div>
+            </div>
+
+            <div class="menu-section">
+                <h3>🍰 Desserts</h3>
+                <div class="menu-item">• Mango Biscoff Cheesecake</div>
+                <div class="menu-item">• Truffle Fries</div>
+                <div class="menu-item">• Ube Parmesan French Toast</div>
+            </div>
+
+            <button onclick="goToPage(5)">One more thing... 💕</button>
+        </div>
+    </div>
+
+    <!-- Page 5: The Question -->
+    <div class="page" id="page5">
+        <div class="info-card">
+            <div class="heart" style="font-size: 80px;">💖</div>
+            <h2 style="font-size: 3em;">Can I be your Valentine?</h2>
+            <div class="button-group">
+                <button onclick="sayYes()">Yes! 💕</button>
+                <button onclick="sayNo()">No</button>
+            </div>
+            <div class="error-message" id="errorMessage">
+                Please say yes! 🥺💔
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 6: Success -->
+    <div class="page" id="page6">
+        <div class="success-message">
+            <div class="heart" style="font-size: 120px;">🎉</div>
+            <h2>Yay! 💕</h2>
+            <p style="font-size: 1.5em; margin-top: 30px;">
+                "I will make this day extra special, wag ka mag-alala, show up and be pretty lang ako na bahala sayo."
+            </p>
+            <div class="heart" style="font-size: 60px; margin-top: 30px;">💝✨🌹</div>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 1;
+
+        function goToPage(pageNumber) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById('page' + pageNumber).classList.add('active');
+            
+            currentPage = pageNumber;
+            updateBackButton();
+            
+            if (pageNumber === 2) {
+                startCountdown();
+            }
+        }
+
+        function goBack() {
+            if (currentPage > 1) {
+                goToPage(currentPage - 1);
+            }
+        }
+
+        function updateBackButton() {
+            const backButton = document.getElementById('backButton');
+            if (currentPage > 1 && currentPage !== 6) {
+                backButton.classList.add('show');
+            } else {
+                backButton.classList.remove('show');
+            }
+        }
+
+        function startCountdown() {
+            const targetDate = new Date('February 14, 2026 00:00:00').getTime();
+            
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+                
+                if (distance < 0) {
+                    document.getElementById('days').textContent = '0';
+                    document.getElementById('hours').textContent = '0';
+                    document.getElementById('minutes').textContent = '0';
+                    document.getElementById('seconds').textContent = '0';
+                    return;
+                }
+                
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days;
+                document.getElementById('hours').textContent = hours;
+                document.getElementById('minutes').textContent = minutes;
+                document.getElementById('seconds').textContent = seconds;
+            }
+            
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+
+        function sayYes() {
+            goToPage(6);
+        }
+
+        function sayNo() {
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                errorMessage.style.display = 'none';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
